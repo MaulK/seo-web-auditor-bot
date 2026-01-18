@@ -7,6 +7,8 @@ A powerful Discord bot that performs comprehensive SEO audits using the Google P
 - 🚀 **Performance Analysis** - Full PageSpeed Insights integration
 - 📊 **Core Web Vitals** - LCP, TBT, CLS, FCP, and Speed Index metrics
 - 🎯 **Category Scores** - Performance, SEO, Accessibility, and Best Practices
+- 🆚 **Comparison Mode** - Side-by-side comparison of two websites
+- 📄 **Metadata Extraction** - Extract and validate SEO metadata (title, description, headers)
 - 📱 **Mobile & Desktop** - Test both mobile and desktop experiences
 - 🎨 **Rich Embeds** - Beautiful, color-coded Discord embeds
 - ⚡ **Async Handling** - Proper handling of long-running API calls
@@ -101,26 +103,66 @@ You should see:
 
 ## 💡 Usage
 
-### Basic Audit Command
+### 1. Audit Command - Single URL Analysis
+
+Analyze a single website's performance and Core Web Vitals.
 
 ```
 /audit url:https://example.com
 ```
 
-### With Device Strategy
-
+**With Device Strategy:**
 ```
 /audit url:https://example.com strategy:desktop
 ```
 
-### Example Output
+**Output:**
+- Category Scores: Performance, SEO, Accessibility, Best Practices (0-100)
+- Core Web Vitals: LCP, TBT, CLS with color-coded status
+- Additional Metrics: FCP, Speed Index, TTI, Server Response Time
+- Quick Recommendations: Actionable tips based on scores
 
-The bot will respond with a rich embed containing:
+---
 
-- **Category Scores**: Performance, SEO, Accessibility, Best Practices (0-100)
-- **Core Web Vitals**: LCP, TBT, CLS with color-coded status
-- **Additional Metrics**: FCP, Speed Index, TTI, Server Response Time
-- **Quick Recommendations**: Actionable tips based on scores
+### 2. Compare Command - Side-by-Side Comparison
+
+Compare performance between two websites with concurrent analysis.
+
+```
+/compare url1:https://google.com url2:https://amazon.com
+```
+
+**With Strategy:**
+```
+/compare url1:https://site1.com url2:https://site2.com strategy:mobile
+```
+
+**Output:**
+- Overall winner determination (🏆)
+- Side-by-side category score comparison
+- Core Web Vitals comparison with winner indicators
+- Performance deltas and percentage differences
+
+**Note:** Uses `Promise.all()` for concurrent execution, reducing total time by ~50%.
+
+---
+
+### 3. Metadata Command - SEO Metadata Analysis
+
+Extract and validate SEO-critical metadata from any webpage.
+
+```
+/metadata url:https://example.com
+```
+
+**Output:**
+- **Title Tag**: Content, length validation (optimal: 50-60 chars)
+- **Meta Description**: Content, length validation (optimal: 150-160 chars)
+- **Header Hierarchy**: H1, H2, H3 structure and content
+- **Additional Metadata**: Canonical URL, Open Graph tags
+- **Issues & Warnings**: Missing elements, length violations, duplicate headers
+- **Recommendations**: Actionable SEO improvements
+- **SEO Score**: Overall score (0-100) based on best practices
 
 ## 📁 Project Structure
 
@@ -128,13 +170,19 @@ The bot will respond with a rich embed containing:
 seo-web-auditor-bot/
 ├── src/
 │   ├── commands/
-│   │   └── audit.js           # Slash command implementation
+│   │   ├── audit.js           # Single URL audit command
+│   │   ├── compare.js         # Comparison command
+│   │   └── metadata.js        # Metadata extraction command
 │   ├── config/
 │   │   └── config.js          # Configuration management
 │   ├── services/
-│   │   └── pagespeed.js       # PageSpeed API integration
+│   │   ├── pagespeed.js       # PageSpeed API integration
+│   │   ├── comparator.js      # Comparison logic
+│   │   └── metadataExtractor.js # HTML parsing & metadata extraction
 │   ├── utils/
-│   │   ├── embedBuilder.js    # Discord embed formatter
+│   │   ├── embedBuilder.js    # Audit embed formatter
+│   │   ├── comparisonEmbedBuilder.js # Comparison embed formatter
+│   │   ├── metadataEmbedBuilder.js   # Metadata embed formatter
 │   │   └── validator.js       # URL validation utilities
 │   ├── deploy-commands.js     # Command registration script
 │   └── index.js               # Main bot entry point

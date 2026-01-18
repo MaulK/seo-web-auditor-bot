@@ -1,6 +1,8 @@
 import { Client, Collection, Events, GatewayIntentBits } from 'discord.js';
 import config from './config/config.js';
 import * as auditCommand from './commands/audit.js';
+import * as compareCommand from './commands/compare.js';
+import * as metadataCommand from './commands/metadata.js';
 
 // Create Discord client with necessary intents
 const client = new Client({
@@ -12,6 +14,8 @@ const client = new Client({
 // Set up commands collection
 client.commands = new Collection();
 client.commands.set(auditCommand.data.name, auditCommand);
+client.commands.set(compareCommand.data.name, compareCommand);
+client.commands.set(metadataCommand.data.name, metadataCommand);
 
 // Ready event - fires when bot successfully connects to Discord
 client.once(Events.ClientReady, (readyClient) => {

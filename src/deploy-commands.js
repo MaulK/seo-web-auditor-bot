@@ -1,10 +1,14 @@
 import { REST, Routes } from 'discord.js';
 import config from './config/config.js';
 import * as auditCommand from './commands/audit.js';
+import * as compareCommand from './commands/compare.js';
+import * as metadataCommand from './commands/metadata.js';
 
 // Array of command data
 const commands = [
     auditCommand.data.toJSON(),
+    compareCommand.data.toJSON(),
+    metadataCommand.data.toJSON(),
 ];
 
 // Create REST client
